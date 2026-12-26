@@ -1,0 +1,4 @@
+module StratChatCoreFFI {
+    header "stratchat/stratchat.h"
+    export *
+}

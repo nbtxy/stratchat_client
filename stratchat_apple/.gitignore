@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dmg
+*.p8
+*.p12
+*.mobileprovision
+.env*
+stratchat_ios/App/Generated/BuildLAN.swift

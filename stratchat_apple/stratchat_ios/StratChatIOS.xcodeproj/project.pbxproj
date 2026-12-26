@@ -1,0 +1,721 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00CB1B4D78D792AC38BB06F9 /* FriendScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02FC851ADC92B3A1E521ECA6 /* FriendScanner.swift */; };
+		021539FB8A52EC8A9DA6267B /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B65FD687E7414C1295514B /* ChatViewController.swift */; };
+		101892418CAA6C7DFAD4ECBB /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CBDD57C763D0C7A1C4FBA4 /* RootViewController.swift */; };
+		14ED23E4A4317AD7FABD3BA2 /* MessagePreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF7836D11F143798A6B20C4 /* MessagePreviewController.swift */; };
+		1B91FBAFE0B1F9E261D55D18 /* AccountViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94F43987E90BFE0E5C0C095 /* AccountViewController.swift */; };
+		22D7AA50572DE0D2CB02A914 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A773E63CD4BFAB804764554 /* SceneDelegate.swift */; };
+		28443A52E755D8EC466B93E3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB4CCDA9CEB2594D04181AD9 /* Foundation.framework */; };
+		3763B34F06DEE3BD5C5BCAF6 /* InboxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B48BB7B41DC433F8B2F9AC0 /* InboxViewController.swift */; };
+		37FD8AA7D3E07410C9C28A7C /* ServerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CD6A94B2B3718D63BDC5361 /* ServerSettings.swift */; };
+		3D39DA93113329C48E8EC94E /* ChatMediaController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3127F66B88C6EC97FAEA131 /* ChatMediaController.swift */; };
+		3F19DF97B1732DAC887BBA89 /* ChatMediaAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB8F85FC58A47C986B5307E /* ChatMediaAssets.swift */; };
+		413E0A76B5A0C1C23D03294D /* MessageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701F607D54034F9BD6DF47CA /* MessageCell.swift */; };
+		4B41F8A26E3B467B40F26448 /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70701C301A12976E5D42B0DD /* LoginViewController.swift */; };
+		4D4472B4B592BB144567E132 /* FriendRequestsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74BF5C51856045386A93DFF5 /* FriendRequestsViewController.swift */; };
+		513D64E232BADDD4FED3921A /* AvatarCropViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86420937EF37683A91BD2345 /* AvatarCropViewController.swift */; };
+		5671C16964DEA69493521418 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DD5CC3ACD32F49AC98BBFB /* AppEnvironment.swift */; };
+		6BD70CB4733BF769074F2336 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6065D81B69C4C55D7F440197 /* MainTabBarController.swift */; };
+		73510FB798076A1503CD630B /* ServiceContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B57CF82BDDCC575C2F288C /* ServiceContainer.swift */; };
+		8C585CB9B52866B33E156234 /* AppRouteRegister.swift in Sources */ = {isa = PBXBuildFile; fileRef = 900509AB19215066D7DE4283 /* AppRouteRegister.swift */; };
+		A366E31E7A4F589CC27FCC0F /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967149B2DB9DACC64D005DB3 /* Router.swift */; };
+		AA0000010000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000001 /* AppDelegate.swift */; };
+		AA0000020000000000000001 /* StratChatAppleShared in Frameworks */ = {isa = PBXBuildFile; productRef = EE0000010000000000000001 /* StratChatAppleShared */; };
+		AA0000020000000000000002 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = EE0000010000000000000002 /* Kingfisher */; };
+		AA0000040000000000000001 /* Generated/BuildLAN.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000060000000000000001 /* Generated/BuildLAN.swift */; };
+		AA0000050000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000070000000000000001 /* Assets.xcassets */; };
+		AE2AFA7F54696390BF914463 /* ContactsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48CD2FDB35A012ABA815EF5E /* ContactsViewController.swift */; };
+		B7C461FA5EA9864F252A5B2A /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4E709A9EA8B1875011CE42 /* ProfileViewController.swift */; };
+		C5762305CFCD96930076938A /* AddFriendViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91171B8DAE06079711B2A575 /* AddFriendViewController.swift */; };
+		D9C5FEAD6D685FBDFF43773F /* AppColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 202550261168BCCABE9292FC /* AppColor.swift */; };
+		DFB1B3508F1B2E29BDC651EB /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECF674568954FC468D39638 /* Components.swift */; };
+		E83602EAA02D586BDE2EE816 /* GroupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A4CBC6C82FBBD8B59D2F48 /* GroupViewController.swift */; };
+		EC750C2F5402D870BCC23D37 /* MessageActionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81155B829CF9C4D7466A8883 /* MessageActionMenu.swift */; };
+		F1CC5582A24E22DA5CD7DBB2 /* ../InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */; };
+		F902ADB1ADF70B0F505DEA32 /* StratChatUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFF1CD1E33ACDE60EE127C8 /* StratChatUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F2AC36A1B0A422A28DE12510 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF0000010000000000000001;
+			remoteInfo = StratChatIOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		02FC851ADC92B3A1E521ECA6 /* FriendScanner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendScanner.swift; sourceTree = "<group>"; };
+		04A4CBC6C82FBBD8B59D2F48 /* GroupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupViewController.swift; sourceTree = "<group>"; };
+		202550261168BCCABE9292FC /* AppColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColor.swift; sourceTree = "<group>"; };
+		3B48BB7B41DC433F8B2F9AC0 /* InboxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxViewController.swift; sourceTree = "<group>"; };
+		48CD2FDB35A012ABA815EF5E /* ContactsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsViewController.swift; sourceTree = "<group>"; };
+		4A773E63CD4BFAB804764554 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		6065D81B69C4C55D7F440197 /* MainTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
+		6CD6A94B2B3718D63BDC5361 /* ServerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettings.swift; sourceTree = "<group>"; };
+		6D4E709A9EA8B1875011CE42 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		701F607D54034F9BD6DF47CA /* MessageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageCell.swift; sourceTree = "<group>"; };
+		70701C301A12976E5D42B0DD /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		74BF5C51856045386A93DFF5 /* FriendRequestsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FriendRequestsViewController.swift; sourceTree = "<group>"; };
+		81155B829CF9C4D7466A8883 /* MessageActionMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageActionMenu.swift; sourceTree = "<group>"; };
+		86420937EF37683A91BD2345 /* AvatarCropViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarCropViewController.swift; sourceTree = "<group>"; };
+		900509AB19215066D7DE4283 /* AppRouteRegister.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppRouteRegister.swift; sourceTree = "<group>"; };
+		91171B8DAE06079711B2A575 /* AddFriendViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AddFriendViewController.swift; sourceTree = "<group>"; };
+		967149B2DB9DACC64D005DB3 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		A1CBDD57C763D0C7A1C4FBA4 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
+		AB4CCDA9CEB2594D04181AD9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		ABFF1CD1E33ACDE60EE127C8 /* StratChatUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StratChatUITests.swift; sourceTree = "<group>"; };
+		BB0000010000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		BB0000020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000030000000000000001 /* StratChatIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StratChatIOS.entitlements; sourceTree = "<group>"; };
+		BB0000040000000000000001 /* StratChat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StratChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000060000000000000001 /* Generated/BuildLAN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Generated/BuildLAN.swift; sourceTree = "<group>"; };
+		BB0000070000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BBF7836D11F143798A6B20C4 /* MessagePreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagePreviewController.swift; sourceTree = "<group>"; };
+		BCB8F85FC58A47C986B5307E /* ChatMediaAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMediaAssets.swift; sourceTree = "<group>"; };
+		D04CD49551D1E3B8846A797D /* StratChatUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StratChatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0B65FD687E7414C1295514B /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		D3127F66B88C6EC97FAEA131 /* ChatMediaController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMediaController.swift; sourceTree = "<group>"; };
+		D94F43987E90BFE0E5C0C095 /* AccountViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountViewController.swift; sourceTree = "<group>"; };
+		E1DD5CC3ACD32F49AC98BBFB /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E9B57CF82BDDCC575C2F288C /* ServiceContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceContainer.swift; sourceTree = "<group>"; };
+		EECF674568954FC468D39638 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = ../InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9149223EBE35F9613BFB9BA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28443A52E755D8EC466B93E3 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000020000000000000001 /* StratChatAppleShared in Frameworks */,
+				AA0000020000000000000002 /* Kingfisher in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A448621C53F6B0401335D57 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				202550261168BCCABE9292FC /* AppColor.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		0EB0B450E0BD3DFF200CC50B /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				70701C301A12976E5D42B0DD /* LoginViewController.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		0EE6407ABC9FFF84361DA7DE /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1FA1A3BB90D9E80AE033B0B3 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1FA1A3BB90D9E80AE033B0B3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				AB4CCDA9CEB2594D04181AD9 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		5CBD584046863BC7B753E57E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E9B57CF82BDDCC575C2F288C /* ServiceContainer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5E5A9F76433538A3AA4E467C /* StratChatUITests */ = {
+			isa = PBXGroup;
+			children = (
+				ABFF1CD1E33ACDE60EE127C8 /* StratChatUITests.swift */,
+			);
+			path = StratChatUITests;
+			sourceTree = "<group>";
+		};
+		6E6B4706ADF934B74424487A /* Me */ = {
+			isa = PBXGroup;
+			children = (
+				D94F43987E90BFE0E5C0C095 /* AccountViewController.swift */,
+				6D4E709A9EA8B1875011CE42 /* ProfileViewController.swift */,
+				86420937EF37683A91BD2345 /* AvatarCropViewController.swift */,
+			);
+			path = Me;
+			sourceTree = "<group>";
+		};
+		7DE90A65241A6CDBD9ADE485 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				0A448621C53F6B0401335D57 /* DesignSystem */,
+				CA37474840C2D9F28CE9A76A /* Navigation */,
+				845F77AF3EF56FA777777416 /* UIKit */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		845F77AF3EF56FA777777416 /* UIKit */ = {
+			isa = PBXGroup;
+			children = (
+				EECF674568954FC468D39638 /* Components.swift */,
+			);
+			path = UIKit;
+			sourceTree = "<group>";
+		};
+		9E476013B0F3F87F3CD5956A /* Contacts */ = {
+			isa = PBXGroup;
+			children = (
+				48CD2FDB35A012ABA815EF5E /* ContactsViewController.swift */,
+				04A4CBC6C82FBBD8B59D2F48 /* GroupViewController.swift */,
+				91171B8DAE06079711B2A575 /* AddFriendViewController.swift */,
+				74BF5C51856045386A93DFF5 /* FriendRequestsViewController.swift */,
+				02FC851ADC92B3A1E521ECA6 /* FriendScanner.swift */,
+			);
+			path = Contacts;
+			sourceTree = "<group>";
+		};
+		B828BE6CEF08B602ED381E04 /* Inbox */ = {
+			isa = PBXGroup;
+			children = (
+				3B48BB7B41DC433F8B2F9AC0 /* InboxViewController.swift */,
+			);
+			path = Inbox;
+			sourceTree = "<group>";
+		};
+		CA37474840C2D9F28CE9A76A /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				967149B2DB9DACC64D005DB3 /* Router.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		D6663DDA5FE9B2524BF91F13 /* Business */ = {
+			isa = PBXGroup;
+			children = (
+				0EB0B450E0BD3DFF200CC50B /* Auth */,
+				F85C4079C2B41BF0C7FB2BE3 /* Chat */,
+				9E476013B0F3F87F3CD5956A /* Contacts */,
+				E34A60EDB71975AD7F48E154 /* Debug */,
+				B828BE6CEF08B602ED381E04 /* Inbox */,
+				6E6B4706ADF934B74424487A /* Me */,
+			);
+			path = Business;
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				DD0000020000000000000001 /* App */,
+				DD0000030000000000000001 /* Products */,
+				0EE6407ABC9FFF84361DA7DE /* Frameworks */,
+				5E5A9F76433538A3AA4E467C /* StratChatUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		DD0000020000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000001 /* AppDelegate.swift */,
+				FC4A695F02A8A53A129DCB9A /* App */,
+				D6663DDA5FE9B2524BF91F13 /* Business */,
+				7DE90A65241A6CDBD9ADE485 /* Common */,
+				4A773E63CD4BFAB804764554 /* SceneDelegate.swift */,
+				5CBD584046863BC7B753E57E /* Services */,
+				BB0000060000000000000001 /* Generated/BuildLAN.swift */,
+				BB0000020000000000000001 /* Info.plist */,
+				BB0000030000000000000001 /* StratChatIOS.entitlements */,
+				BB0000070000000000000001 /* Assets.xcassets */,
+				F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DD0000030000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000040000000000000001 /* StratChat.app */,
+				D04CD49551D1E3B8846A797D /* StratChatUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E34A60EDB71975AD7F48E154 /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				6CD6A94B2B3718D63BDC5361 /* ServerSettings.swift */,
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
+		F85C4079C2B41BF0C7FB2BE3 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				D3127F66B88C6EC97FAEA131 /* ChatMediaController.swift */,
+				BCB8F85FC58A47C986B5307E /* ChatMediaAssets.swift */,
+				D0B65FD687E7414C1295514B /* ChatViewController.swift */,
+				701F607D54034F9BD6DF47CA /* MessageCell.swift */,
+				BBF7836D11F143798A6B20C4 /* MessagePreviewController.swift */,
+				81155B829CF9C4D7466A8883 /* MessageActionMenu.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		FC4A695F02A8A53A129DCB9A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E1DD5CC3ACD32F49AC98BBFB /* AppEnvironment.swift */,
+				6065D81B69C4C55D7F440197 /* MainTabBarController.swift */,
+				A1CBDD57C763D0C7A1C4FBA4 /* RootViewController.swift */,
+				900509AB19215066D7DE4283 /* AppRouteRegister.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CA7032F9D10F890C0F4B611 /* StratChatUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 34FB36324BD929073889CEAF /* Build configuration list for PBXNativeTarget "StratChatUITests" */;
+			buildPhases = (
+				6FF38421B0B0F7F247278B79 /* Sources */,
+				9149223EBE35F9613BFB9BA6 /* Frameworks */,
+				DA6D712DD8BFF8467A7223C1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FC251C8C2CA3EB7E8000074B /* PBXTargetDependency */,
+			);
+			name = StratChatUITests;
+			productName = StratChatUITests;
+			productReference = D04CD49551D1E3B8846A797D /* StratChatUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FF0000010000000000000001 /* StratChatIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 110000020000000000000001 /* Build configuration list for PBXNativeTarget "StratChatIOS" */;
+			buildPhases = (
+				CC0000030000000000000001 /* Inject Mac LAN IP */,
+				CC0000020000000000000001 /* Sources */,
+				CC0000010000000000000001 /* Frameworks */,
+				CC0000040000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StratChatIOS;
+			packageProductDependencies = (
+				EE0000010000000000000001 /* StratChatAppleShared */,
+				EE0000010000000000000002 /* Kingfisher */,
+			);
+			productName = StratChat;
+			productReference = BB0000040000000000000001 /* StratChat.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = 110000010000000000000001 /* Build configuration list for PBXProject "StratChatIOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = DD0000010000000000000001;
+			packageReferences = (
+				EE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */,
+				EE0000020000000000000002 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
+			productRefGroup = DD0000030000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF0000010000000000000001 /* StratChatIOS */,
+				5CA7032F9D10F890C0F4B611 /* StratChatUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CC0000040000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000050000000000000001 /* Assets.xcassets in Resources */,
+				F1CC5582A24E22DA5CD7DBB2 /* ../InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA6D712DD8BFF8467A7223C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CC0000030000000000000001 /* Inject Mac LAN IP */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Inject Mac LAN IP";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/App/Generated/BuildLAN.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"${SRCROOT}/Scripts/inject-lan-ip.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6FF38421B0B0F7F247278B79 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F902ADB1ADF70B0F505DEA32 /* StratChatUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC0000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000010000000000000001 /* AppDelegate.swift in Sources */,
+				5671C16964DEA69493521418 /* AppEnvironment.swift in Sources */,
+				6BD70CB4733BF769074F2336 /* MainTabBarController.swift in Sources */,
+				101892418CAA6C7DFAD4ECBB /* RootViewController.swift in Sources */,
+				4B41F8A26E3B467B40F26448 /* LoginViewController.swift in Sources */,
+				3D39DA93113329C48E8EC94E /* ChatMediaController.swift in Sources */,
+				3F19DF97B1732DAC887BBA89 /* ChatMediaAssets.swift in Sources */,
+				021539FB8A52EC8A9DA6267B /* ChatViewController.swift in Sources */,
+				413E0A76B5A0C1C23D03294D /* MessageCell.swift in Sources */,
+				14ED23E4A4317AD7FABD3BA2 /* MessagePreviewController.swift in Sources */,
+				AE2AFA7F54696390BF914463 /* ContactsViewController.swift in Sources */,
+				E83602EAA02D586BDE2EE816 /* GroupViewController.swift in Sources */,
+				37FD8AA7D3E07410C9C28A7C /* ServerSettings.swift in Sources */,
+				3763B34F06DEE3BD5C5BCAF6 /* InboxViewController.swift in Sources */,
+				1B91FBAFE0B1F9E261D55D18 /* AccountViewController.swift in Sources */,
+				B7C461FA5EA9864F252A5B2A /* ProfileViewController.swift in Sources */,
+				513D64E232BADDD4FED3921A /* AvatarCropViewController.swift in Sources */,
+				D9C5FEAD6D685FBDFF43773F /* AppColor.swift in Sources */,
+				A366E31E7A4F589CC27FCC0F /* Router.swift in Sources */,
+				DFB1B3508F1B2E29BDC651EB /* Components.swift in Sources */,
+				22D7AA50572DE0D2CB02A914 /* SceneDelegate.swift in Sources */,
+				73510FB798076A1503CD630B /* ServiceContainer.swift in Sources */,
+				AA0000040000000000000001 /* Generated/BuildLAN.swift in Sources */,
+				EC750C2F5402D870BCC23D37 /* MessageActionMenu.swift in Sources */,
+				8C585CB9B52866B33E156234 /* AppRouteRegister.swift in Sources */,
+				C5762305CFCD96930076938A /* AddFriendViewController.swift in Sources */,
+				4D4472B4B592BB144567E132 /* FriendRequestsViewController.swift in Sources */,
+				00CB1B4D78D792AC38BB06F9 /* FriendScanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FC251C8C2CA3EB7E8000074B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = StratChatIOS;
+			target = FF0000010000000000000001 /* StratChatIOS */;
+			targetProxy = F2AC36A1B0A422A28DE12510 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		083EFDFA42C0A55FDE840956 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AppIntents,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StratChatIOS;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		220000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		220000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		220000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/StratChatIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat;
+				PRODUCT_NAME = StratChat;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		220000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/StratChatIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat;
+				PRODUCT_NAME = StratChat;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7F442744D916DD33E960E7AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					AppIntents,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = StratChatIOS;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		110000010000000000000001 /* Build configuration list for PBXProject "StratChatIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				220000010000000000000001 /* Debug */,
+				220000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		110000020000000000000001 /* Build configuration list for PBXNativeTarget "StratChatIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				220000030000000000000001 /* Debug */,
+				220000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		34FB36324BD929073889CEAF /* Build configuration list for PBXNativeTarget "StratChatUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				083EFDFA42C0A55FDE840956 /* Release */,
+				7F442744D916DD33E960E7AE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../stratchat_apple_shared;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		EE0000020000000000000002 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EE0000010000000000000001 /* StratChatAppleShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */;
+			productName = StratChatAppleShared;
+		};
+		EE0000010000000000000002 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EE0000020000000000000002 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 000000010000000000000001 /* Project object */;
+}

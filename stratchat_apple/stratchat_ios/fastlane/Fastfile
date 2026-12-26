@@ -1,0 +1,14 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload StratChat iOS beta to TestFlight"
+  lane :beta do
+    sh("bash ../../../stratchat_core/bindings/apple/build-xcframework.sh")
+    build_app(
+      project: "StratChatIOS.xcodeproj",
+      scheme: "StratChatIOS",
+      export_method: "app-store"
+    )
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+end
