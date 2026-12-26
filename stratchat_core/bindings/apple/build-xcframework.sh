@@ -27,6 +27,10 @@ build_slice() {
   local extra_flags="${5:-}"
   local bdir="$OUT_DIR/cmake-$name"
 
+  if [[ -f "$bdir/CMakeCache.txt" ]] && ! grep -q "^CMAKE_HOME_DIRECTORY:INTERNAL=$CORE_DIR$" "$bdir/CMakeCache.txt"; then
+    rm -rf "$bdir"
+  fi
+
   cmake -S "$CORE_DIR" -B "$bdir" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_SYSTEM_NAME="$sysname" \

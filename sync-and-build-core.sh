@@ -13,6 +13,10 @@ log() {
 }
 
 log "1. Building & testing C++20 stratchat_core (macOS Debug)"
+DEBUG_BUILD="$CORE_DIR/build/macos-debug"
+if [[ -f "$DEBUG_BUILD/CMakeCache.txt" ]] && ! grep -q "^CMAKE_HOME_DIRECTORY:INTERNAL=$CORE_DIR$" "$DEBUG_BUILD/CMakeCache.txt"; then
+  rm -rf "$DEBUG_BUILD/CMakeCache.txt" "$DEBUG_BUILD/CMakeFiles" "$DEBUG_BUILD/_deps"/*-build "$DEBUG_BUILD/_deps"/*-subbuild
+fi
 cmake --preset macos-debug -S "$CORE_DIR"
 cmake --build "$CORE_DIR/build/macos-debug" -j
 ctest --test-dir "$CORE_DIR/build/macos-debug" --output-on-failure
