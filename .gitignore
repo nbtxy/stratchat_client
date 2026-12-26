@@ -1,6 +1,7 @@
 # OS & Editor
 .DS_Store
 .cache/
+/release/
 
 # C++ Core builds & databases
 stratchat_core/build/
