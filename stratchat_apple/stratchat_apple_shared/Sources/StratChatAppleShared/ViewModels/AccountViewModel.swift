@@ -2,13 +2,32 @@ import Foundation
 import Observation
 
 @Observable @MainActor public final class AccountViewModel {
+  private struct MeResponse: Decodable {
+    let sessions: [LoginSession]?
+    let feedback_group_enabled: Bool?
+  }
   private let store: StratChatStore
   public private(set) var sessions: [LoginSession] = []
+  public private(set) var feedbackGroupEnabled = false
+  public private(set) var joiningFeedbackGroup = false
   public init(_ store: StratChatStore) { self.store = store }
   public func reload(updated: @escaping () -> Void = {}) {
-    store.fetch(["type": "fetch_sessions"], "sessions") { [weak self] (items: [LoginSession]) in
-      self?.sessions = items
+    store.fetch(["type": "fetch_sessions"]) { [weak self] (me: MeResponse) in
+      self?.sessions = me.sessions ?? []
+      self?.feedbackGroupEnabled = me.feedback_group_enabled ?? false
       updated()
+    }
+  }
+  public func joinFeedbackGroup(completed: @escaping (String?) -> Void = { _ in }) {
+    guard !joiningFeedbackGroup else { return }
+    joiningFeedbackGroup = true
+    store.request(["type": "join_feedback_group"]) { [weak self] response in
+      self?.joiningFeedbackGroup = false
+      guard let cid = response?["conversation_id"] as? String, !cid.isEmpty else {
+        return completed(nil)
+      }
+      self?.store.navigate(.chat(cid))
+      completed(cid)
     }
   }
   public func revoke(_ session: LoginSession, updated: @escaping () -> Void = {}) {

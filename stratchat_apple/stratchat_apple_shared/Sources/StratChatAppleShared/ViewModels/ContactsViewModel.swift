@@ -84,6 +84,16 @@ import Observation
       completed(response != nil)
     }
   }
+  public func leave(completed: @escaping (Bool) -> Void) {
+    guard let chat else { return completed(false) }
+    store.request(["type": "leave_group", "conversation_id": chat.id]) { [weak store] response in
+      let ok = response != nil
+      if ok, store?.navigation.visibleChatID == chat.id {
+        store?.navigate(.tab(.chats))
+      }
+      completed(ok)
+    }
+  }
   public func rename(_ title: String, completed: @escaping (Bool) -> Void) {
     guard let chat, isOwner else { return completed(false) }
     let trimmed = title.trimmed

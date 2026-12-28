@@ -285,6 +285,33 @@ void CoreEngine::handleCommand(const nlohmann::json& cmd) {
     return;
   }
 
+  if (type == "leave_group") {
+    const auto cid = jsonStr(cmd, "conversation_id");
+    const auto path = "/api/v1/conversations/" + cid + "/leave";
+    sync_executor_.post([this, req_id, generation, cid, path]() {
+      auto res = authedRequest(generation, "POST", path);
+      if (res.ok()) {
+        executor_.post([this, generation, cid]() {
+          if (generation != session_generation_.load()) return;
+          if (active_conversation_id_ == cid) {
+            if (conv_ws_) conv_ws_->disconnect();
+            conv_ws_.reset();
+            active_conversation_id_.clear();
+            ++conversation_generation_;
+            synced_seq_ = 0;
+            last_read_ = 0;
+            pending_read_ = 0;
+          }
+        });
+        syncConversationsNetwork(generation, false);
+      }
+      executor_.post([this, req_id, res]() {
+        emitCommandResult(req_id, res.ok(), res.body, extractHttpError(res));
+      });
+    });
+    return;
+  }
+
   if (type == "rename_group") {
     const auto path = "/api/v1/conversations/" + jsonStr(cmd, "conversation_id");
     nlohmann::json body = {{"title", jsonStr(cmd, "title")}};
@@ -313,6 +340,17 @@ void CoreEngine::handleCommand(const nlohmann::json& cmd) {
     nlohmann::json body = {{"code", jsonStr(cmd, "code")}};
     sync_executor_.post([this, req_id, generation, body]() {
       auto res = authedRequest(generation, "POST", "/api/v1/conversations/groups/join", &body);
+      if (res.ok()) syncConversationsNetwork(generation, false);
+      executor_.post([this, req_id, res]() {
+        emitCommandResult(req_id, res.ok(), res.body, extractHttpError(res));
+      });
+    });
+    return;
+  }
+
+  if (type == "join_feedback_group") {
+    sync_executor_.post([this, req_id, generation]() {
+      auto res = authedRequest(generation, "POST", "/api/v1/conversations/feedback/join");
       if (res.ok()) syncConversationsNetwork(generation, false);
       executor_.post([this, req_id, res]() {
         emitCommandResult(req_id, res.ok(), res.body, extractHttpError(res));

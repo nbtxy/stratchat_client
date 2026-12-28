@@ -77,7 +77,7 @@ final class GroupViewController: UITableViewController, StoreScreen {
     switch section {
     case 0: return 1
     case 1: return 2
-    default: return 1
+    default: return 2
     }
   }
 
@@ -145,7 +145,7 @@ final class GroupViewController: UITableViewController, StoreScreen {
 
     let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
     var content = cell.defaultContentConfiguration()
-    content.text = tr("ui.removeChat")
+    content.text = path.row == 0 ? tr("ui.removeChat") : tr("group.leave")
     content.textProperties.color = .systemRed
     content.textProperties.alignment = .center
     cell.contentConfiguration = content
@@ -174,9 +174,24 @@ final class GroupViewController: UITableViewController, StoreScreen {
         }
       }
     } else if path.section == 2, let chat {
-      confirm(tr("ui.removeFromChatList"), action: tr("ui.remove"), destructive: true) { [weak self] in
-        self?.store.removeFromInbox(chat)
-        self?.router.pop()
+      if path.row == 0 {
+        confirm(tr("ui.removeFromChatList"), action: tr("ui.remove"), destructive: true) { [weak self] in
+          self?.store.removeFromInbox(chat)
+          self?.router.pop()
+        }
+      } else {
+        let message =
+          isOwner && (chat.members?.count ?? 0) > 1
+          ? tr("group.leaveOwnerConfirm")
+          : tr("group.leaveConfirm")
+        confirm(message, action: tr("group.leave"), destructive: true) { [weak self] in
+          guard let self else { return }
+          withLoading(tr("group.leaving")) { [weak self] done in
+            self?.model.leave(completed: done)
+          } completion: { [weak self] ok in
+            if ok { self?.navigationController?.popToRootViewController(animated: true) }
+          }
+        }
       }
     }
   }

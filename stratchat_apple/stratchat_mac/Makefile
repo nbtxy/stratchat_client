@@ -1,4 +1,4 @@
-.PHONY: build app app-debug run dmg clean
+.PHONY: build app app-debug run dmg release clean
 
 build:
 	swift build
@@ -11,6 +11,9 @@ app:
 
 dmg:
 	bash Scripts/bundle-app.sh release 1
+
+release:
+	bash Scripts/release.sh
 
 run: app-debug
 	open build/StratChat.app

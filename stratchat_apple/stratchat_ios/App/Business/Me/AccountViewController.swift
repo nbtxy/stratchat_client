@@ -34,14 +34,14 @@ final class AccountViewController: ListController {
     model.reload { [weak self] in self?.refreshSessions() }
   }
   private func refreshSessions() {
-    tableView.reloadSections(IndexSet(integer: 1), with: .none)
+    tableView.reloadSections(IndexSet([0, 1]), with: .none)
   }
   override func numberOfSections(in tableView: UITableView) -> Int { 3 }
   override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
     section == 0 ? .leastNormalMagnitude : UITableView.automaticDimension
   }
   override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    [4, sessions.count, 1][section]
+    [model.feedbackGroupEnabled ? 5 : 4, sessions.count, 1][section]
   }
   override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?
   { section == 1 ? tr("ui.signedInDevices") : nil }
@@ -58,6 +58,13 @@ final class AccountViewController: ListController {
     if path.row == 3 {
       let cell = row(tr("ui.language"), store.language.title, icon: "globe", accessory: .disclosureIndicator)
       cell.accessibilityIdentifier = "settings.language"
+      return cell
+    }
+    if path.row == 4 {
+      let cell = row(
+        tr("settings.feedback"), tr("settings.feedbackSubtitle"),
+        icon: "bubble.left.and.exclamationmark.bubble.right", accessory: .disclosureIndicator)
+      cell.accessibilityIdentifier = "settings.feedback"
       return cell
     }
     switch path.row {
@@ -82,6 +89,10 @@ final class AccountViewController: ListController {
       confirm(tr("ui.signOutThisDevice"), action: tr("ui.signOut"), destructive: true) { [weak self] in
         self?.model.revoke(session) { [weak self] in self?.refreshSessions() }
       }
+    } else if path.row == 4 {
+      withLoading(tr("settings.feedbackJoining")) { [weak self] done in
+        self?.model.joinFeedbackGroup { cid in done(cid != nil) }
+      } completion: { _ in }
     } else if path.row == 3 {
       let sheet = UIAlertController(title: tr("ui.language"), message: nil, preferredStyle: .actionSheet)
       for choice in AppLanguage.allCases {

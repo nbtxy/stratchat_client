@@ -394,6 +394,8 @@ struct GroupEditor: View {
   @State private var inviteURL: URL?
   @State private var loadingInvite = false
   @State private var showQR = false
+  @State private var confirmingLeave = false
+  @State private var leaving = false
   @State private var ids: Set<String> = []
   private var currentChat: ConversationItem? {
     guard let id = chat?.id else { return nil }
@@ -501,6 +503,11 @@ struct GroupEditor: View {
           close()
           store.removalCandidate = currentChat
         }.frame(maxWidth: .infinity, alignment: .center)
+        Button(leaving ? tr("group.leaving") : tr("group.leave"), role: .destructive) {
+          confirmingLeave = true
+        }
+        .disabled(leaving)
+        .frame(maxWidth: .infinity, alignment: .center)
       }
     }
     .formStyle(.grouped)
@@ -509,6 +516,21 @@ struct GroupEditor: View {
       if let inviteURL {
         CodeView(url: inviteURL, name: currentChat.title ?? tr("group.qrCode"))
       }
+    }
+    .alert(tr("group.leave"), isPresented: $confirmingLeave) {
+      Button(tr("ui.cancel"), role: .cancel) {}
+      Button(tr("group.leave"), role: .destructive) {
+        leaving = true
+        model.leave { ok in
+          leaving = false
+          if ok { close() }
+        }
+      }
+    } message: {
+      Text(
+        model.isOwner && (currentChat.members?.count ?? 0) > 1
+          ? tr("group.leaveOwnerConfirm")
+          : tr("group.leaveConfirm"))
     }
     .sheetClose(tr("ui.done"), action: close)
   }
@@ -732,6 +754,27 @@ struct AccountView: View {
           ForEach(AppLanguage.allCases, id: \.self) { language in
             Text(language.title).tag(language)
           }
+        }
+        if model.feedbackGroupEnabled {
+          Button {
+            model.joinFeedbackGroup()
+          } label: {
+            HStack {
+              VStack(alignment: .leading, spacing: 2) {
+                Text(tr("settings.feedback")).foregroundStyle(.primary)
+                Text(tr("settings.feedbackSubtitle")).font(.caption).foregroundStyle(.secondary)
+              }
+              Spacer()
+              if model.joiningFeedbackGroup {
+                ProgressView().controlSize(.small)
+              } else {
+                Text(tr("settings.feedbackAction")).foregroundStyle(.secondary)
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+              }
+            }.contentShape(Rectangle())
+          }
+          .buttonStyle(.plain)
+          .disabled(model.joiningFeedbackGroup)
         }
       }
       Section(tr("ui.signedInDevices")) {
