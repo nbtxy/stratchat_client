@@ -18,7 +18,7 @@
 		CA0000020000000000000001 /* StratChatAppleShared in Frameworks */ = {isa = PBXBuildFile; productRef = CE0000010000000000000001 /* StratChatAppleShared */; };
 		CA0000030000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CB0000030000000000000001 /* Assets.xcassets */; };
 		E76A980C3E7DE0510C9C9177 /* QRCodeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1556BE173BF05B0DA585E91A /* QRCodeViews.swift */; };
-		F1CC5582A24E22DA5CD7DBB2 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F1CC5582A24E22DA5CD7DBB1 /* InfoPlist.xcstrings */; };
+		F1CC5582A24E22DA5CD7DBB2 /* ../InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */; };
 		F8886C1A64B6C71EE293462B /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 15698B3B77241DA67A027050 /* MarkdownUI */; };
 		KF0000010000000000000001 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = KF0000030000000000000001 /* Kingfisher */; };
 /* End PBXBuildFile section */
@@ -36,7 +36,7 @@
 		CB0000030000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CB0000040000000000000001 /* StratChatMacApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StratChatMacApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D8BB7A347BBFBA2C10571661 /* DebugPanelView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
-		F1CC5582A24E22DA5CD7DBB1 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = ../InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
+		F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = ../InfoPlist.xcstrings; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,7 +97,7 @@
 			children = (
 				CB0000020000000000000001 /* Info.plist */,
 				CB0000030000000000000001 /* Assets.xcassets */,
-				F1CC5582A24E22DA5CD7DBB1 /* InfoPlist.xcstrings */,
+				F1CC5582A24E22DA5CD7DBB1 /* ../InfoPlist.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -159,7 +159,7 @@
 			);
 			mainGroup = CD0000010000000000000001;
 			packageReferences = (
-				CE0000020000000000000001 /* XCLocalSwiftPackageReference "stratchat_apple_shared" */,
+				CE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */,
 				1E828A20446694E8E10D5460 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */,
 				KF0000020000000000000001 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
@@ -178,7 +178,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CA0000030000000000000001 /* Assets.xcassets in Resources */,
-				F1CC5582A24E22DA5CD7DBB2 /* InfoPlist.xcstrings in Resources */,
+				F1CC5582A24E22DA5CD7DBB2 /* ../InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -305,6 +305,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = U26MT4R2WR;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -316,7 +317,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.stratchat.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat.mac;
 				PRODUCT_NAME = StratChatMacApp;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
@@ -333,6 +334,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = U26MT4R2WR;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -344,7 +346,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = app.stratchat.mac;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nbtxy.stratchat.mac;
 				PRODUCT_NAME = StratChatMacApp;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
@@ -376,7 +378,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		CE0000020000000000000001 /* XCLocalSwiftPackageReference "stratchat_apple_shared" */ = {
+		CE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../stratchat_apple_shared;
 		};
@@ -407,15 +409,15 @@
 			package = 1E828A20446694E8E10D5460 /* XCRemoteSwiftPackageReference "swift-markdown-ui" */;
 			productName = MarkdownUI;
 		};
+		CE0000010000000000000001 /* StratChatAppleShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CE0000020000000000000001 /* XCLocalSwiftPackageReference "../stratchat_apple_shared" */;
+			productName = StratChatAppleShared;
+		};
 		KF0000030000000000000001 /* Kingfisher */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = KF0000020000000000000001 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
-		};
-		CE0000010000000000000001 /* StratChatAppleShared */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CE0000020000000000000001 /* XCLocalSwiftPackageReference "stratchat_apple_shared" */;
-			productName = StratChatAppleShared;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
