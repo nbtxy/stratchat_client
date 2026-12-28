@@ -139,6 +139,29 @@
         }
       }
     },
+    "error.feedback_unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前服务器未配置官方反馈群"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前伺服器未設定官方回報群"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Official feedback group is not configured on this server."
+          }
+        }
+      }
+    },
     "error.file_missing": {
       "extractionState": "manual",
       "localizations": {

@@ -755,27 +755,25 @@ struct AccountView: View {
             Text(language.title).tag(language)
           }
         }
-        if model.feedbackGroupEnabled {
-          Button {
-            model.joinFeedbackGroup()
-          } label: {
-            HStack {
-              VStack(alignment: .leading, spacing: 2) {
-                Text(tr("settings.feedback")).foregroundStyle(.primary)
-                Text(tr("settings.feedbackSubtitle")).font(.caption).foregroundStyle(.secondary)
-              }
-              Spacer()
-              if model.joiningFeedbackGroup {
-                ProgressView().controlSize(.small)
-              } else {
-                Text(tr("settings.feedbackAction")).foregroundStyle(.secondary)
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-              }
-            }.contentShape(Rectangle())
-          }
-          .buttonStyle(.plain)
-          .disabled(model.joiningFeedbackGroup)
+        Button {
+          model.joinFeedbackGroup()
+        } label: {
+          HStack {
+            VStack(alignment: .leading, spacing: 2) {
+              Text(tr("settings.feedback")).foregroundStyle(.primary)
+              Text(tr("settings.feedbackSubtitle")).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if model.joiningFeedbackGroup {
+              ProgressView().controlSize(.small)
+            } else {
+              Text(tr("settings.feedbackAction")).foregroundStyle(.secondary)
+              Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+          }.contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .disabled(model.joiningFeedbackGroup)
       }
       Section(tr("ui.signedInDevices")) {
         ForEach(model.sessions) { session in

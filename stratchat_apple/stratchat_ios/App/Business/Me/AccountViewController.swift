@@ -34,14 +34,14 @@ final class AccountViewController: ListController {
     model.reload { [weak self] in self?.refreshSessions() }
   }
   private func refreshSessions() {
-    tableView.reloadSections(IndexSet([0, 1]), with: .none)
+    tableView.reloadSections(IndexSet(integer: 1), with: .none)
   }
   override func numberOfSections(in tableView: UITableView) -> Int { 3 }
   override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
     section == 0 ? .leastNormalMagnitude : UITableView.automaticDimension
   }
   override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    [model.feedbackGroupEnabled ? 5 : 4, sessions.count, 1][section]
+    [5, sessions.count, 1][section]
   }
   override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?
   { section == 1 ? tr("ui.signedInDevices") : nil }
