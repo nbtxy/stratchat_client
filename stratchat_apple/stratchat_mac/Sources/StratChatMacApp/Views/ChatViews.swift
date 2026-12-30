@@ -98,8 +98,57 @@ public struct ChatDetailView: View {
     }.menuStyle(.borderlessButton).fixedSize().accessibilityLabel(tr("ui.chatOptions"))
   }
 
+  private var activeMention: ActiveMention? {
+    guard conversation.type == "group" else { return nil }
+    return MentionHelper.activeQuery(in: draft.wrappedValue)
+  }
+  private var mentionCandidates: [MentionTarget] {
+    guard let activeMention else { return [] }
+    return MentionHelper.candidates(
+      query: activeMention.query,
+      members: members,
+      currentUserId: store.snapshot.user?.user_id
+    )
+  }
+
   private var composer: some View {
     VStack(spacing: 6) {
+      if let activeMention, !mentionCandidates.isEmpty {
+        ScrollView(.horizontal, showsIndicators: false) {
+          HStack(spacing: 6) {
+            ForEach(mentionCandidates) { target in
+              Button {
+                let result = MentionHelper.insert(target, into: draft.wrappedValue, replacing: activeMention)
+                draft.wrappedValue = result.text
+                typing = true
+              } label: {
+                HStack(spacing: 6) {
+                  if target.isAll {
+                    Text("@")
+                      .font(.caption.bold())
+                      .foregroundStyle(.white)
+                      .frame(width: 22, height: 22)
+                      .background(Color.blue, in: Circle())
+                  } else {
+                    Avatar(
+                      name: target.displayName,
+                      kind: target.principalType ?? "user",
+                      size: 22,
+                      url: store.avatarURL(target.avatarURL)
+                    )
+                  }
+                  Text(target.displayName).font(.subheadline)
+                }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 5)
+                .background(.secondary.opacity(0.1), in: Capsule())
+              }
+              .buttonStyle(.plain)
+            }
+          }
+          .padding(.horizontal, 2)
+        }
+      }
       if let reply {
         HStack {
           Text(tr("ui.reply2") + reply.content).lineLimit(1).font(.caption).foregroundStyle(.secondary)
@@ -153,9 +202,9 @@ public struct ChatDetailView: View {
     let mine = store.snapshot.user?.user_id == msg.sender_id
     let member = members.first { $0.principal_id == msg.sender_id }
     let label = member?.display_name ?? tr("ui.member")
-    let quote = msg.metadata_json.flatMap {
-      try? JSONDecoder().decode([String: String].self, from: Data($0.utf8))
-    }?["quote"]
+    let meta = MessageMetadata.decode(msg.metadata_json)
+    let quote = meta?.quote
+    let isPrivateMention = conversation.type == "group" && (meta?.isPrivateMention == true)
     return HStack(alignment: .top, spacing: 9) {
       if mine {
         Spacer(minLength: 38)
@@ -179,6 +228,8 @@ public struct ChatDetailView: View {
           Group {
             if msg.type == "markdown" {
               Markdown(msg.content)
+            } else if conversation.type == "group" {
+              Text(highlightedMentions(msg.content, mine: mine))
             } else {
               Text(msg.content)
             }
@@ -188,6 +239,11 @@ public struct ChatDetailView: View {
           .background(
             mine ? Color(red: 0.14, green: 0.38, blue: 0.96) : Color.secondary.opacity(0.09),
             in: RoundedRectangle(cornerRadius: 15))
+        }
+        if isPrivateMention {
+          Label(tr("group.mentionPrivate"), systemImage: "lock.fill")
+            .font(.caption2)
+            .foregroundStyle(.secondary)
         }
         if mine && msg.delivery_state == "failed" {
           HStack(spacing: 10) {
@@ -210,5 +266,17 @@ public struct ChatDetailView: View {
         Spacer(minLength: 18)
       }
     }
+  }
+
+  private func highlightedMentions(_ content: String, mine: Bool) -> AttributedString {
+    var attr = AttributedString(content)
+    let ranges = MentionHelper.mentionRanges(in: content, members: members)
+    for range in ranges {
+      if let attrRange = Range(range, in: attr) {
+        attr[attrRange].foregroundColor = mine ? Color(red: 0.86, green: 0.92, blue: 1.0) : Color.blue
+        attr[attrRange].inlinePresentationIntent = .stronglyEmphasized
+      }
+    }
+    return attr
   }
 }

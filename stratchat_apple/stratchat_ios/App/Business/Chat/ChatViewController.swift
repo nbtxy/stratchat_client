@@ -11,6 +11,10 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
   private lazy var model = ChatViewModel(store, id: id)
   private var chat: ConversationItem? { model.conversation }
   private let table = UITableView()
+  private let mentionTable = UITableView()
+  private var mentionHeight: NSLayoutConstraint!
+  private var activeMention: ActiveMention?
+  private var mentionCandidates: [MentionTarget] = []
   private let input = UITextView()
   private let send = UIButton(type: .system)
   private let replyLabel = UIButton(type: .system)
@@ -40,6 +44,17 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     table.dataSource = self
     table.delegate = self
     table.keyboardDismissMode = .interactive
+    mentionTable.register(UITableViewCell.self, forCellReuseIdentifier: "mention")
+    mentionTable.dataSource = self
+    mentionTable.delegate = self
+    mentionTable.isHidden = true
+    mentionTable.layer.cornerRadius = 12
+    mentionTable.layer.borderWidth = 1
+    mentionTable.layer.borderColor = UIColor.separator.cgColor
+    mentionTable.backgroundColor = .secondarySystemBackground
+    mentionTable.rowHeight = 44
+    mentionHeight = mentionTable.heightAnchor.constraint(equalToConstant: 0)
+    mentionHeight.isActive = true
     table.refreshControl = UIRefreshControl()
     table.refreshControl?.addAction(
       UIAction { [weak self] _ in
@@ -75,7 +90,7 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     replyLabel.contentHorizontalAlignment = .leading
     replyLabel.titleLabel?.lineBreakMode = .byTruncatingTail
     replyLabel.addAction(UIAction { [weak self] _ in self?.setReply(nil) }, for: .touchUpInside)
-    let composer = UIStackView(arrangedSubviews: [replyLabel, row])
+    let composer = UIStackView(arrangedSubviews: [mentionTable, replyLabel, row])
     composer.axis = .vertical
     composer.spacing = 6
     for child in [table, composer] {
@@ -130,6 +145,43 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     model.draft = input.text
     updateSend()
     resizeInput()
+    updateMentions()
+  }
+  func textViewDidChangeSelection(_ textView: UITextView) {
+    updateMentions()
+  }
+  private func updateMentions() {
+    guard chat?.type == "group" else {
+      hideMentions()
+      return
+    }
+    let cursor = input.selectedRange.location
+    guard
+      let active = MentionHelper.activeQuery(in: input.text ?? "", cursorUTF16: cursor)
+    else {
+      hideMentions()
+      return
+    }
+    let list = MentionHelper.candidates(
+      query: active.query,
+      members: chat?.members ?? [],
+      currentUserId: store.snapshot.user?.user_id
+    )
+    guard !list.isEmpty else {
+      hideMentions()
+      return
+    }
+    activeMention = active
+    mentionCandidates = list
+    mentionHeight.constant = min(176, CGFloat(list.count) * 44)
+    mentionTable.isHidden = false
+    mentionTable.reloadData()
+  }
+  private func hideMentions() {
+    activeMention = nil
+    mentionCandidates = []
+    mentionHeight.constant = 0
+    mentionTable.isHidden = true
   }
   private func updateSend() {
     let recording = media.recording
@@ -220,6 +272,22 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     table.scrollToRow(
       at: IndexPath(row: messages.count - 1, section: 0), at: .bottom, animated: false)
   }
+  func tableView(_ tableView: UITableView, didSelectRowAt path: IndexPath) {
+    if tableView === mentionTable {
+      tableView.deselectRow(at: path, animated: true)
+      guard let active = activeMention, path.row < mentionCandidates.count else { return }
+      let target = mentionCandidates[path.row]
+      let result = MentionHelper.insert(target, into: input.text ?? "", replacing: active)
+      input.text = result.text
+      input.selectedRange = NSRange(location: result.cursorUTF16, length: 0)
+      model.draft = result.text
+      updateSend()
+      resizeInput()
+      hideMentions()
+      return
+    }
+  }
+
   func scrollViewDidScroll(_ scrollView: UIScrollView) {
     if scrollView.isDragging || scrollView.isDecelerating {
       keepBottom =
@@ -227,9 +295,21 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     }
   }
   func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    messages.count
+    if tableView === mentionTable { return mentionCandidates.count }
+    return messages.count
   }
   func tableView(_ tableView: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
+    if tableView === mentionTable {
+      let cell = tableView.dequeueReusableCell(withIdentifier: "mention", for: path)
+      let target = mentionCandidates[path.row]
+      var cfg = cell.defaultContentConfiguration()
+      cfg.text = target.isAll ? "@ \(target.displayName)" : target.displayName
+      cfg.image = UIImage(systemName: target.isAll ? "at.circle.fill" : "person.circle.fill")
+      cfg.imageProperties.tintColor = target.isAll ? AppColor.accent : .secondaryLabel
+      cell.contentConfiguration = cfg
+      cell.backgroundColor = .clear
+      return cell
+    }
     let cell = tableView.dequeueReusableCell(withIdentifier: "message", for: path) as! MessageCell
     let m = messages[path.row]
     let mine = m.sender_id == displayedUser?.user_id
@@ -237,7 +317,8 @@ final class ChatViewController: UIViewController, StoreScreen, UITableViewDataSo
     let name = mine ? displayedUser?.display_name ?? tr("ui.me") : member?.display_name ?? tr("ui.member")
     cell.configure(
       m, mine: mine, name: name, showName: !mine && chat?.type == "group",
-      avatarURL: store.avatarURL(mine ? displayedUser?.avatar_url : member?.avatar_url))
+      avatarURL: store.avatarURL(mine ? displayedUser?.avatar_url : member?.avatar_url),
+      members: chat?.type == "group" ? (displayedMembers ?? []) : [])
     cell.updatePlayback(media.playingKey)
     cell.onPhoto = { [weak self] image in
       self?.present(MessagePreviewController(image: image), animated: true)

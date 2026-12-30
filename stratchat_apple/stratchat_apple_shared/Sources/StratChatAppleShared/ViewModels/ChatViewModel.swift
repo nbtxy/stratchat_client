@@ -23,11 +23,24 @@ import Foundation
   public func send(_ text: String, replyingTo reply: ChatMessageItem?) {
     let content = text.trimmed
     guard !content.isEmpty else { return }
+    var metaObj: [String: Any] = [:]
+    if let reply {
+      metaObj["reply_to"] = reply.message_id
+      metaObj["quote"] = reply.quoteSummary
+    }
+    if let conv = conversation, conv.type == "group" {
+      let mentions = MentionHelper.resolveMentionIDs(
+        in: content,
+        members: conv.members ?? [],
+        currentUserId: store.snapshot.user?.user_id
+      )
+      if !mentions.isEmpty {
+        metaObj["mentions"] = mentions
+      }
+    }
     var metadata: String?
-    if let reply,
-      let data = try? JSONEncoder().encode([
-        "reply_to": reply.message_id, "quote": reply.quoteSummary,
-      ])
+    if !metaObj.isEmpty,
+      let data = try? JSONSerialization.data(withJSONObject: metaObj)
     {
       metadata = String(decoding: data, as: UTF8.self)
     }

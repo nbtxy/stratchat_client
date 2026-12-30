@@ -189,7 +189,8 @@ final class GroupViewController: UITableViewController, StoreScreen {
           withLoading(tr("group.leaving")) { [weak self] done in
             self?.model.leave(completed: done)
           } completion: { [weak self] ok in
-            if ok { self?.navigationController?.popToRootViewController(animated: true) }
+            guard let self, ok, self.navigationController?.topViewController === self else { return }
+            self.navigationController?.popToRootViewController(animated: true)
           }
         }
       }

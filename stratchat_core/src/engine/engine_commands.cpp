@@ -295,9 +295,10 @@ void CoreEngine::handleCommand(const nlohmann::json& cmd) {
           if (generation != session_generation_.load()) return;
           if (active_conversation_id_ == cid) {
             if (conv_ws_) conv_ws_->disconnect();
-            conv_ws_.reset();
-            active_conversation_id_.clear();
             ++conversation_generation_;
+            std::lock_guard<std::mutex> lk(state_mu_);
+            active_conversation_id_.clear();
+            conversation_connected_ = false;
             synced_seq_ = 0;
             last_read_ = 0;
             pending_read_ = 0;

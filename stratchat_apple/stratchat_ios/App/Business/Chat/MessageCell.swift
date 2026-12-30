@@ -192,7 +192,10 @@ final class MessageCell: UITableViewCell {
     onLongPress?(item, bubble, point)
   }
 
-  func configure(_ item: ChatMessageItem, mine: Bool, name: String, showName: Bool, avatarURL: URL?)
+  func configure(
+    _ item: ChatMessageItem, mine: Bool, name: String, showName: Bool, avatarURL: URL?,
+    members: [ConversationMemberItem] = []
+  )
   {
     self.item = item
     interaction = MessageInteraction(item)
@@ -278,20 +281,43 @@ final class MessageCell: UITableViewCell {
         )
       {
         message.attributedText = NSAttributedString(text)
+      } else if !members.isEmpty {
+        let ranges = MentionHelper.mentionRanges(in: item.content, members: members)
+        if ranges.isEmpty {
+          message.text = item.content
+        } else {
+          let font = UIFont.preferredFont(forTextStyle: .body)
+          let boldFont = UIFont.systemFont(ofSize: font.pointSize, weight: .semibold)
+          let attr = NSMutableAttributedString(
+            string: item.content,
+            attributes: [.font: font, .foregroundColor: mine ? UIColor.white : UIColor.label]
+          )
+          let mentionColor: UIColor =
+            mine ? UIColor(red: 0.86, green: 0.92, blue: 1.0, alpha: 1.0) : AppColor.accent
+          for range in ranges {
+            attr.addAttributes(
+              [.foregroundColor: mentionColor, .font: boldFont],
+              range: NSRange(range, in: item.content)
+            )
+          }
+          message.attributedText = attr
+        }
       } else {
         message.text = item.content
       }
     }
-    let meta = try? JSONDecoder().decode(
-      [String: String].self, from: Data((item.metadata_json ?? "").utf8))
-    replyID = meta?["reply_to"]
-    quote.text = meta?["quote"].map { "▏" + $0 }
+    let meta = MessageMetadata.decode(item.metadata_json)
+    replyID = meta?.reply_to
+    quote.text = meta?.quote.map { "▏" + $0 }
     quote.isHidden = quote.text == nil
     let status =
       item.delivery_state == "failed"
       ? tr("ui.failedToSendTapToRetry") : item.delivery_state == "pending" ? tr("ui.sending") : item.created_at.chatTime
+    let privateTag =
+      (!members.isEmpty && meta?.isPrivateMention == true && item.delivery_state != "failed")
+      ? "🔒 " + tr("group.mentionPrivate") + " · " : ""
     detail.isUserInteractionEnabled = item.delivery_state == "failed"
-    detail.text = status
+    detail.text = privateTag + status
     detail.textColor = item.delivery_state == "failed" ? .systemRed : .secondaryLabel
   }
 
